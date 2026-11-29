@@ -2,7 +2,7 @@
 
 IA neuro-simbólica local, auditable y sin APIs externas. Hyperion XL combina recuperación BM25, embeddings dispersos creados desde cero, detección de intenciones, un intérprete matemático AST seguro y memoria expandible en RAM.
 
-Incluye 36 núcleos multidisciplinares y puede ingerir hasta 500.000 caracteres por documento desde la interfaz. El contenido se divide en segmentos solapados, se vectoriza y queda disponible inmediatamente para consultas.
+Incluye 62 núcleos multidisciplinares y puede ingerir hasta 500.000 caracteres por documento desde la interfaz. El contenido se divide en segmentos solapados, se vectoriza y queda disponible inmediatamente para consultas.
 
 ## Ejecutar
 
@@ -46,6 +46,7 @@ PyTorch funciona únicamente como runtime matemático/CUDA; no es una API de IA 
 
 - `core/engine.py`: tokenización, embeddings, ranking, intenciones y matemáticas.
 - `core/knowledge.py` y `core/knowledge_extended.py`: corpus local multidisciplinar auditable.
+- `core/knowledge_minecraft.py`: corpus de mecánicas y sistemas del juego Minecraft.
 - Memoria expandible: documentos del usuario indexados en RAM, eliminados al reiniciar.
 - `server.py`: API y servidor web local.
 - `public/`: interfaz.
