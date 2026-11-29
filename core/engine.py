@@ -15,6 +15,7 @@ from typing import Any
 
 from .knowledge import KNOWLEDGE
 from .knowledge_extended import EXTENDED_KNOWLEDGE
+from .knowledge_minecraft import MINECRAFT_KNOWLEDGE
 
 
 TOKEN_RE = re.compile(r"[a-záéíóúüñ0-9+#.-]+", re.IGNORECASE)
@@ -125,8 +126,8 @@ class HyperionEngine:
     VERSION = "2.0.0"
 
     def __init__(self) -> None:
-        self.base_count = len(KNOWLEDGE) + len(EXTENDED_KNOWLEDGE)
-        self.documents = [self._index(item) for item in KNOWLEDGE + EXTENDED_KNOWLEDGE]
+        self.base_count = len(KNOWLEDGE) + len(EXTENDED_KNOWLEDGE) + len(MINECRAFT_KNOWLEDGE)
+        self.documents = [self._index(item) for item in KNOWLEDGE + EXTENDED_KNOWLEDGE + MINECRAFT_KNOWLEDGE]
         self._rebuild_statistics()
 
     def _rebuild_statistics(self) -> None:

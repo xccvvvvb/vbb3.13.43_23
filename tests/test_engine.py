@@ -30,6 +30,11 @@ class EngineTests(unittest.TestCase):
         self.assertIn("Transformer", result["answer"])
         self.assertGreater(result["confidence"], 0)
 
+    def test_minecraft_retrieval(self):
+        result = self.engine.respond("¿Qué es el redstone en Minecraft?")
+        self.assertIn("Redstone", result["answer"])
+        self.assertGreater(result["confidence"], 0)
+
     def test_volatile_learning(self):
         chunks = self.engine.learn("Proyecto Boreal", "El código secreto del Proyecto Boreal es AZUL-739. " * 30)
         self.assertGreaterEqual(chunks, 1)
